@@ -16,14 +16,17 @@ EXPECTED_ENTITIES = {
     "binary_sensor.elecq_au101_charger_plugged_in",
     "binary_sensor.elecq_au101_charger_charging",
     "switch.elecq_au101_charger_remote_charging",
-    "sensor.elecq_au101_charger_current_l1",
-    "sensor.elecq_au101_charger_current_l2",
-    "sensor.elecq_au101_charger_current_l3",
-    "sensor.elecq_au101_charger_voltage",
-    "sensor.elecq_au101_charger_frequency",
-    "sensor.elecq_au101_charger_temperature",
-    "sensor.elecq_au101_charger_power_factor",
     "sensor.elecq_au101_charger_effective_limit",
+}
+
+REMOVED_SENSORS = {
+    "sensor.elecq_au101_charger_current_l1": "elecq_au101_current_l1",
+    "sensor.elecq_au101_charger_current_l2": "elecq_au101_current_l2",
+    "sensor.elecq_au101_charger_current_l3": "elecq_au101_current_l3",
+    "sensor.elecq_au101_charger_voltage": "elecq_au101_voltage",
+    "sensor.elecq_au101_charger_frequency": "elecq_au101_frequency",
+    "sensor.elecq_au101_charger_temperature": "elecq_au101_temperature",
+    "sensor.elecq_au101_charger_power_factor": "elecq_au101_power_factor",
 }
 
 ALLOWED_CARDS = {"heading", "gauge", "tile", "history-graph"}
@@ -94,6 +97,15 @@ class DashboardTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("2024.10", readme)
         self.assertNotIn("2024.3", readme)
+
+    def test_removed_sensors_are_not_documented_or_created(self):
+        readme = (ROOT / "README.md").read_text()
+        sensor_source = (
+            ROOT / "custom_components" / "elecq_ocpp" / "sensor.py"
+        ).read_text()
+        for entity_id, unique_id in REMOVED_SENSORS.items():
+            self.assertNotIn(entity_id, readme)
+            self.assertNotIn(unique_id, sensor_source)
 
 
 if __name__ == "__main__":

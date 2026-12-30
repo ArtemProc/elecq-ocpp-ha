@@ -1,5 +1,10 @@
 # Changelog – Elecq AU101 OCPP Integration
 
+## v1.1.3 – Remove unsupported telemetry sensors
+- Removed current, voltage, frequency, temperature, and power-factor sensors because the AE104 firmware does not report those measurands
+- Removed the corresponding tiles from the bundled dashboard
+- Kept `Effective Limit`, power, energy, and the diagnostic `Meter Values` raw map
+
 ## v1.1.2 – Dashboard telemetry
 - Added a Telemetry section to the bundled dashboard with effective limit, per-phase current, voltage, frequency, temperature, and power factor
 

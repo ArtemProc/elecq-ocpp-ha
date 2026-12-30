@@ -129,13 +129,6 @@ The integration always creates the same core entities. Entity IDs use the device
 - `sensor.elecq_au101_charger_session_energy`
 - `sensor.elecq_au101_charger_charger_status` (registry name "Charger Status", hence `charger_charger`)
 - `sensor.elecq_au101_charger_info` (charging state; registry name "Info")
-- `sensor.elecq_au101_charger_current_l1`
-- `sensor.elecq_au101_charger_current_l2`
-- `sensor.elecq_au101_charger_current_l3`
-- `sensor.elecq_au101_charger_voltage`
-- `sensor.elecq_au101_charger_frequency`
-- `sensor.elecq_au101_charger_temperature`
-- `sensor.elecq_au101_charger_power_factor`
 - `sensor.elecq_au101_charger_effective_limit`
 - `sensor.elecq_au101_charger_meter_values` (diagnostic)
 
@@ -148,12 +141,13 @@ The integration always creates the same core entities. Entity IDs use the device
 
 ### Read-only telemetry
 
-The new sensors are observations only. `Effective Limit` comes from the charger's
-`GetCompositeSchedule` response and exposes the schedule periods; if the charger
-rejects the query, its `status` attribute explains why. Raw sampled values are on
-the diagnostic `Meter Values` sensor. The integration does not call
-`SetChargingProfile` or `SetVariables`, so the charger's own Power Monitor remains
-in control.
+The telemetry sensors are observations only. `Effective Limit` comes from the
+charger's `GetCompositeSchedule` response and exposes the schedule periods; if the
+charger rejects the query, its `status` attribute explains why. Raw sampled values
+are on the diagnostic `Meter Values` sensor. The AE104 firmware currently reports
+only active power and imported energy, so those are the only electrical values
+exposed as sensors. The integration does not call `SetChargingProfile` or
+`SetVariables`, so the charger's own Power Monitor remains in control.
 
 ---
 
@@ -161,7 +155,7 @@ in control.
 
 A ready-to-paste dashboard ships with the integration. It uses only built-in Home
 Assistant cards and the default entity IDs above. The Telemetry section shows the
-effective limit and live electrical values read-only.
+effective limit read-only.
 
 ## Install (UI)
 
@@ -197,7 +191,7 @@ lovelace:
   (heading cards were added in 2024.10).
 - The gauge maximum is `22` kW, matching the AE104. If your charger is 7.4 kW or 11 kW,
   change `max: 22` in the gauge card to `7.4` or `11` so the gauge reads usefully.
-- If you renamed the device or any entity, update the nine IDs in the YAML (or use your
+- If you renamed the device or any entity, update the default entity IDs in the YAML (or use your
   own entity IDs). The defaults are listed in the Entities section above.
 
 ---

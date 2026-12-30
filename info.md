@@ -12,7 +12,7 @@ This integration enables real-time OCPP communication:
 - Full OCPP 2.0.1 transaction handling
 - No cloud dependency
 - Grey-out switch while waiting for responses
-- Read-only electrical telemetry and charger schedule visibility
+- Read-only charger schedule visibility and raw meter values
 
 ## Installation
 
@@ -55,6 +55,8 @@ OCPP Version: **2.0.1**
 - Smoothed Power
 - Total Energy
 - Session Energy
+- Effective Limit
+- Meter Values (diagnostic, raw sampled values)
 
 ### Binary Sensors
 - Plugged In
