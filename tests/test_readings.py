@@ -356,5 +356,20 @@ class NotificationHandlerSourceTest(unittest.TestCase):
             self.assertIn("request_schedule_refresh", section)
 
 
+class SchedulePollTaskSourceTest(unittest.TestCase):
+    def test_schedule_poll_loop_is_created_as_a_background_task(self):
+        source = (
+            Path(__file__).resolve().parents[1]
+            / "custom_components"
+            / "elecq_ocpp"
+            / "ocpp_server.py"
+        ).read_text()
+        start_server = source.split("async def async_start_server")[1].split(
+            "async def async_stop_server"
+        )[0]
+        self.assertIn("async_create_background_task", start_server)
+        self.assertNotIn("async_create_task", start_server)
+
+
 if __name__ == "__main__":
     unittest.main()

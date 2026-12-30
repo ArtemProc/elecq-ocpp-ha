@@ -559,8 +559,9 @@ class ElecqOcppManager:
             self.port,
         )
         if self._schedule_task is None:
-            self._schedule_task = self.hass.async_create_task(
-                self._async_schedule_poll_loop()
+            self._schedule_task = self.hass.async_create_background_task(
+                self._async_schedule_poll_loop(),
+                name="elecq_ocpp_schedule_poll",
             )
 
     async def async_stop_server(self) -> None:

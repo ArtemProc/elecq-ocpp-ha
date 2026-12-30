@@ -1,5 +1,8 @@
 # Changelog – Elecq AU101 OCPP Integration
 
+## v1.1.4 – Startup bootstrap fix
+- Started the OCPP schedule poll loop as a Home Assistant background task so it no longer blocks startup until the setup timeout
+
 ## v1.1.3 – Remove unsupported telemetry sensors
 - Removed current, voltage, frequency, temperature, and power-factor sensors because the AE104 firmware does not report those measurands
 - Removed the corresponding tiles from the bundled dashboard
